@@ -19,7 +19,7 @@ func NewCommand(r func() db.TimeEntriesInterface) *cobra.Command {
 		Example: `  # Delete a time entry with ID 123
   tl delete 123`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			id, err := strconv.Atoi(args[0])
+			id, err := strconv.ParseUint(args[0], 10, strconv.IntSize)
 			if err != nil {
 				return fmt.Errorf("time entry ID must be a positive integer: %s", args[0])
 			}
