@@ -36,7 +36,7 @@ func NewCommand(timerService func() service.TimerEntryServiceInterface) *cobra.C
 		Long:                  cmdLong,
 		Example:               cmdExample,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			parsed, err := strconv.ParseUint(args[0], 10, 64)
+			parsed, err := strconv.ParseUint(args[0], 10, strconv.IntSize)
 			if err != nil {
 				return fmt.Errorf("timer ID must be a positive integer: %s", args[0])
 			}
