@@ -96,12 +96,12 @@ func (f *FetchService) SyncIssues(issueKeys []string) error {
 }
 
 func (f *FetchService) doCreateIssue(issueResp api.IssueResponse) (*model.Issue, error) {
-	issueID, err := strconv.Atoi(issueResp.ID)
+	issueID, err := strconv.ParseUint(issueResp.ID, 10, strconv.IntSize)
 	if err != nil {
 		return nil, fmt.Errorf("error converting issue ID to integer: %w", err)
 	}
 
-	projectID, err := strconv.ParseUint(issueResp.Fields.Project.ID, 10, 64)
+	projectID, err := strconv.ParseUint(issueResp.Fields.Project.ID, 10, strconv.IntSize)
 	if err != nil {
 		return nil, fmt.Errorf("error converting project ID to uint: %w", err)
 	}
@@ -116,7 +116,7 @@ func (f *FetchService) doCreateIssue(issueResp api.IssueResponse) (*model.Issue,
 
 	// Only parse category if it exists (check if ID is not empty)
 	if issueResp.Fields.Project.ProjectCategory.ID != "" {
-		categoryID, err := strconv.ParseUint(issueResp.Fields.Project.ProjectCategory.ID, 10, 64)
+		categoryID, err := strconv.ParseUint(issueResp.Fields.Project.ProjectCategory.ID, 10, strconv.IntSize)
 		if err != nil {
 			return nil, fmt.Errorf("error converting category ID to uint: %w", err)
 		}

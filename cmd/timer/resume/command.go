@@ -27,7 +27,7 @@ func NewCommand(timerService func() service.TimerEntryServiceInterface) *cobra.C
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var timerID *uint
 			if len(args) == 1 {
-				parsed, err := strconv.ParseUint(args[0], 10, 64)
+				parsed, err := strconv.ParseUint(args[0], 10, strconv.IntSize)
 				if err != nil {
 					_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Invalid timer ID: %s\n", args[0])
 					return err

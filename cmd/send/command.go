@@ -31,7 +31,7 @@ func NewCommand(r func() db.TimeEntriesInterface, j func() api.JiraClientInterfa
 
 			// If an entry ID is provided, resend that specific entry
 			if len(args) == 1 {
-				id, err := strconv.ParseUint(args[0], 10, 64)
+				id, err := strconv.ParseUint(args[0], 10, strconv.IntSize)
 				if err != nil {
 					return fmt.Errorf("invalid entry ID: %s", args[0])
 				}
