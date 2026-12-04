@@ -93,3 +93,12 @@ func TestNewCommand_InvalidID_ReturnsError(t *testing.T) {
 	err := cmd.Execute()
 	assert.Error(t, err)
 }
+
+func TestNewCommand_NegativeID_ReturnsError(t *testing.T) {
+	mock := &mocks.MockRepository{}
+	cmd := NewCommand(func() db.TimeEntriesInterface { return mock })
+
+	cmd.SetArgs([]string{"--", "-1"})
+	err := cmd.Execute()
+	assert.Error(t, err)
+}

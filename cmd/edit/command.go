@@ -29,7 +29,7 @@ func NewCommand(r func() db.TimeEntriesInterface) *cobra.Command {
 		Example:               cmdExample,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// Get the time entry ID from the arguments
-			i, err := strconv.Atoi(args[0])
+			i, err := strconv.ParseUint(args[0], 10, strconv.IntSize)
 			if err != nil {
 				return fmt.Errorf("invalid time entry ID: %s", args[0])
 			}
