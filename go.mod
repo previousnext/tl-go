@@ -2,6 +2,8 @@ module github.com/previousnext/tl-go
 
 go 1.25.5
 
+toolchain go1.25.14
+
 require (
 	charm.land/lipgloss/v2 v2.0.5
 	github.com/aquasecurity/table v1.11.0
