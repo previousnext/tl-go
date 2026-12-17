@@ -1,11 +1,16 @@
+[settings]
+# Read the Go version from go.mod so it stays in step with dependency updates.
+idiomatic_version_file_enable_tools = ["go"]
+
 [tools]
-go = "1.25"
 "go:github.com/daixiang0/gci" = "latest"
-"github:golangci/golangci-lint" = "2.5"
+"github:golangci/golangci-lint" = "2.16"
 "github:goreleaser/goreleaser" = "2.17"
 
 [env]
 CGO_ENABLED=0
+# Run the Go version mise installed from go.mod; never download another toolchain.
+GOTOOLCHAIN="local"
 
 [tasks.vendor]
 run = "go mod vendor"

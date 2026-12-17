@@ -1,6 +1,8 @@
 module github.com/previousnext/tl-go
 
-go 1.25.5
+go 1.26.0
+
+toolchain go1.26.12
 
 require (
 	charm.land/lipgloss/v2 v2.0.5
