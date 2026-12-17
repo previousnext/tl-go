@@ -9,6 +9,8 @@ idiomatic_version_file_enable_tools = ["go"]
 
 [env]
 CGO_ENABLED=0
+# Run the Go version mise installed from go.mod; never download another toolchain.
+GOTOOLCHAIN="local"
 
 [tasks.vendor]
 run = "go mod vendor"
